@@ -1,0 +1,11 @@
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+npm-debug.log*
+tools/seed/output/
+*.csv
+!docs/evidence/**/*.csv
+.DS_Store
+Thumbs.db

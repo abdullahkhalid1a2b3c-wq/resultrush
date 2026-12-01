@@ -1,0 +1,16 @@
+﻿[
+  {
+    "Parameters": {
+      "listOfAllowedLocations": {
+        "value": [
+          "malaysiawest",
+          "swedencentral",
+          "indiasouthcentral",
+          "polandcentral",
+          "eastasia"
+        ]
+      }
+    },
+    "Policy": "Allowed resource deployment regions"
+  }
+]
