@@ -1,9 +1,10 @@
-﻿const crypto = require('crypto');
+const crypto = require('crypto');
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const { CosmosClient } = require('@azure/cosmos');
-require('dotenv').config();
+require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 
 const app = express();
 app.use(helmet());
@@ -12,6 +13,8 @@ app.use(express.json({ limit: '16kb' }));
 
 const PORT = process.env.PORT || 3001;
 const SERVICE_VERSION = process.env.SERVICE_VERSION || 'v1';
+const WR_SECRET = process.env.WAITING_ROOM_SECRET || 'rr-wr-hmac-dev-secret';
+const REQUIRE_ADMISSION_TOKEN = String(process.env.REQUIRE_ADMISSION_TOKEN || 'false').toLowerCase() === 'true';
 
 if (!process.env.COSMOS_ENDPOINT || !process.env.COSMOS_KEY) {
   console.error(JSON.stringify({ level: 'error', msg: 'Missing COSMOS_ENDPOINT or COSMOS_KEY' }));
@@ -35,6 +38,23 @@ function safeHashMatch(incomingHex, storedHex) {
   return crypto.timingSafeEqual(Buffer.from(incomingHex, 'hex'), Buffer.from(storedHex, 'hex'));
 }
 
+function verifyAdmissionToken(token, expectedTenant) {
+  if (!token || typeof token !== 'string' || !token.includes('.')) return false;
+  const [payloadB64, sigB64] = token.split('.');
+  const expectedSig = crypto.createHmac('sha256', WR_SECRET).update(payloadB64).digest('base64url');
+  const a = Buffer.from(sigB64);
+  const b = Buffer.from(expectedSig);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
+  try {
+    const payload = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
+    if (payload.tenant !== expectedTenant) return false;
+    if (Math.floor(Date.now() / 1000) > payload.exp) return false;
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
 function maskRoll(roll) {
   const s = String(roll || '');
   return s.length > 3 ? `${s.slice(0, 3)}***` : '***';
@@ -45,15 +65,28 @@ function logEvent(payload) {
 }
 
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'lookup-service', version: SERVICE_VERSION });
+  res.json({ status: 'ok', service: 'lookup-service', version: SERVICE_VERSION, peak_gate: REQUIRE_ADMISSION_TOKEN });
 });
 
-// FR-04: POST /v1/:tenant/lookup  { roll_no, factor }
+// FR-04 + FR-05: POST /v1/:tenant/lookup  { roll_no, factor }
 app.post('/v1/:tenant/lookup', async (req, res) => {
   const started = process.hrtime.bigint();
   const tenant = String(req.params.tenant || '').trim().toLowerCase();
   const rollNo = String(req.body?.roll_no || '').trim();
   const factor = String(req.body?.factor || '').trim();
+
+  // Stateless 0-RU admission token check during PEAK mode (blocks load before touching Cosmos DB!)
+  if (REQUIRE_ADMISSION_TOKEN) {
+    const token = req.header('x-admission-token') || '';
+    if (!verifyAdmissionToken(token, tenant)) {
+      const latencyMs = Number(process.hrtime.bigint() - started) / 1e6;
+      logEvent({ level: 'warn', event: 'admission_token_rejected', tenant, latency_ms: Number(latencyMs.toFixed(2)), ru: 0 });
+      return res.status(429).json({
+        error: 'Peak traffic active. Please obtain an admission token from the virtual waiting room.',
+        waiting_room_required: true
+      });
+    }
+  }
 
   if (!tenant || !rollNo || !factor) {
     return res.status(400).json({
@@ -115,5 +148,5 @@ app.post('/v1/:tenant/lookup', async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  logEvent({ event: 'startup', port: Number(PORT) });
+  logEvent({ event: 'startup', port: Number(PORT), peak_gate: REQUIRE_ADMISSION_TOKEN });
 });
