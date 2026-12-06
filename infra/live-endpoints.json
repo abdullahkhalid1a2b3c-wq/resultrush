@@ -1,0 +1,6 @@
+{
+    "publish":  "https://rr-publish.purplemushroom-21309358.polandcentral.azurecontainerapps.io",
+    "verify":  "https://rr-verify.purplemushroom-21309358.polandcentral.azurecontainerapps.io",
+    "waitingroom":  "https://rr-waitingroom.purplemushroom-21309358.polandcentral.azurecontainerapps.io",
+    "lookup":  "https://rr-lookup.purplemushroom-21309358.polandcentral.azurecontainerapps.io"
+}
