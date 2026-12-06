@@ -4,6 +4,7 @@ const crypto = require('crypto');
 require('dotenv').config();
 
 const app = express();
+app.use((req, res, next) => { res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS'); res.setHeader('Access-Control-Allow-Headers', 'Content-Type'); if (req.method === 'OPTIONS') return res.sendStatus(204); next(); });
 const PORT = process.env.PORT || 3002;
 
 const client = new CosmosClient({ endpoint: process.env.COSMOS_ENDPOINT, key: process.env.COSMOS_KEY });
@@ -52,3 +53,4 @@ app.get('/v1/:tenant/verify/:code', async (req, res) => {
 });
 
 app.listen(PORT, () => console.log(`Verify service running on ${PORT}`));
+
