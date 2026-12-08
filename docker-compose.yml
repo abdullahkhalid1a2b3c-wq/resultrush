@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  waiting-room:
+    build:
+      context: .
+      dockerfile: ./waiting-room-service/Dockerfile
+    ports:
+      - "3001:3001"
+    env_file: .env
+    deploy:
+      resources:
+        limits:
+          memory: 192M
+    restart: unless-stopped
+
+  lookup-service:
+    build:
+      context: .
+      dockerfile: ./lookup-service/Dockerfile
+    ports:
+      - "3002:3002"
+    env_file: .env
+    volumes:
+      - ./keys:/keys
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    restart: unless-stopped
+
+  publish-service:
+    build:
+      context: .
+      dockerfile: ./publish-service/Dockerfile
+    ports:
+      - "3003:3003"
+    env_file: .env
+    volumes:
+      - ./keys:/keys
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    ports:
+      - "3000:80"
+    deploy:
+      resources:
+        limits:
+          memory: 64M
+    restart: unless-stopped

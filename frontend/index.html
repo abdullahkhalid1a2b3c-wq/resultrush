@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResultRush — Cloud Result Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-4">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-white">ResultRush</h1>
+        <p class="text-sm text-slate-400">SE-315 Cloud Result Portal — Virtual Waiting Room, Ed25519 Lookup &amp; Audit Chain</p>
+      </div>
+      <button
+        type="button"
+        id="toggle-config-btn"
+        onclick="toggleCloudConfig()"
+        class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-sm font-medium transition"
+      >
+        <span>Cloud Endpoint Configuration</span>
+        <span id="config-chevron" class="text-xs text-slate-400">▼</span>
+      </button>
+    </header>
+
+    <!-- Collapsible Cloud Endpoint Configuration Bar -->
+    <section id="cloud-config-bar" class="hidden bg-slate-800/90 p-5 rounded-2xl border border-slate-700 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-base text-white">Cloud Endpoint Configuration</h2>
+          <p class="text-xs text-slate-400">Configure microservice base URLs (persisted in localStorage; leave blank for localhost defaults).</p>
+        </div>
+        <span id="config-status" class="text-xs text-emerald-400 hidden">Saved</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div>
+          <label for="wr-url" class="block text-xs text-slate-400 mb-1">waiting-room-service URL</label>
+          <input
+            type="text"
+            id="wr-url"
+            placeholder="http://localhost:3001"
+            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"
+          />
+        </div>
+        <div>
+          <label for="lookup-url" class="block text-xs text-slate-400 mb-1">lookup-service URL</label>
+          <input
+            type="text"
+            id="lookup-url"
+            placeholder="http://localhost:3002"
+            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"
+          />
+        </div>
+        <div>
+          <label for="pub-url" class="block text-xs text-slate-400 mb-1">publish-service URL</label>
+          <input
+            type="text"
+            id="pub-url"
+            placeholder="http://localhost:3003"
+            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"
+          />
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onclick="saveCloudConfig()"
+          class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-2 rounded-lg text-sm shadow transition"
+        >
+          Save
+        </button>
+        <button
+          type="button"
+          onclick="resetCloudConfig()"
+          class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold px-4 py-2 rounded-lg text-sm transition"
+        >
+          Reset to Localhost
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Grid -->
+    <main class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Student Portal -->
+      <section class="glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+        <h2 class="text-lg font-bold text-white">Student Result Lookup</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="student-roll" class="block text-xs text-slate-400 mb-1">Roll Number</label>
+            <input
+              type="text"
+              id="student-roll"
+              placeholder="e.g. TEST-101"
+              class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+            />
+          </div>
+          <div>
+            <label for="student-version" class="block text-xs text-slate-400 mb-1">Version (optional)</label>
+            <input
+              type="number"
+              id="student-version"
+              min="1"
+              placeholder="Latest"
+              class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+            />
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="lookupResultFlow()"
+          class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-lg text-sm shadow transition"
+        >
+          Join Queue &amp; Lookup Result
+        </button>
+        <div id="queue-status-box" class="hidden bg-slate-900/80 border border-slate-700 rounded-xl p-3 text-xs text-slate-300"></div>
+        <div id="result-box" class="hidden bg-slate-900/80 border border-slate-700 rounded-xl p-4 space-y-3 text-sm"></div>
+      </section>
+
+      <!-- Admin & Audit Portal -->
+      <section class="glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-white">Admin &amp; Audit Console</h2>
+          <span class="text-xs text-slate-400">publish-service</span>
+        </div>
+        <div>
+          <label for="admin-key" class="block text-xs text-slate-400 mb-1">Admin API Key (x-admin-key)</label>
+          <input
+            type="password"
+            id="admin-key"
+            value="admin-secret-se315"
+            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+          />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="admin-roll" class="block text-xs text-slate-400 mb-1">Roll Number</label>
+            <input type="text" id="admin-roll" placeholder="e.g. TEST-101" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="admin-name" class="block text-xs text-slate-400 mb-1">Student Name</label>
+            <input type="text" id="admin-name" placeholder="Ayesha Khan" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="admin-exam" class="block text-xs text-slate-400 mb-1">Exam</label>
+            <input type="text" id="admin-exam" value="BISE Annual 2026" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label for="admin-marks" class="block text-xs text-slate-400 mb-1">Obtained Marks (out of 100)</label>
+            <input type="number" id="admin-marks" value="92" min="0" max="100" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="publishResult()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 px-3 rounded-lg text-sm transition">
+            Publish v1
+          </button>
+          <button type="button" onclick="recheckResult()" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white font-semibold py-2 px-3 rounded-lg text-sm transition">
+            Recheck v2
+          </button>
+          <button type="button" onclick="checkAuditChain()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-3 rounded-lg text-sm transition">
+            Audit Chain
+          </button>
+        </div>
+        <pre id="admin-output" class="hidden bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-slate-300 overflow-x-auto max-h-60"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const DEFAULT_WAITING_URL = 'http://localhost:3001';
+    const DEFAULT_LOOKUP_URL = 'http://localhost:3002';
+    const DEFAULT_PUBLISH_URL = 'http://localhost:3003';
+
+    function stripTrailingSlash(url) {
+      return (url || '').trim().replace(/\/+$/, '');
+    }
+
+    function readCloudConfig() {
+      try {
+        const raw = localStorage.getItem('cloudConfig');
+        return raw ? JSON.parse(raw) : {};
+      } catch (_e) {
+        return {};
+      }
+    }
+
+    function getWaitingUrl() {
+      const cfg = readCloudConfig();
+      return stripTrailingSlash(cfg.wrUrl) || DEFAULT_WAITING_URL;
+    }
+
+    function getLookupUrl() {
+      const cfg = readCloudConfig();
+      return stripTrailingSlash(cfg.lookupUrl) || DEFAULT_LOOKUP_URL;
+    }
+
+    function getPublishUrl() {
+      const cfg = readCloudConfig();
+      return stripTrailingSlash(cfg.pubUrl) || DEFAULT_PUBLISH_URL;
+    }
+
+    function toggleCloudConfig() {
+      const bar = document.getElementById('cloud-config-bar');
+      const chevron = document.getElementById('config-chevron');
+      const isHidden = bar.classList.contains('hidden');
+      bar.classList.toggle('hidden', !isHidden);
+      chevron.textContent = isHidden ? '▲' : '▼';
+    }
+
+    function showConfigStatus(message) {
+      const status = document.getElementById('config-status');
+      status.textContent = message;
+      status.classList.remove('hidden');
+      setTimeout(() => status.classList.add('hidden'), 2500);
+    }
+
+    function saveCloudConfig() {
+      const wrUrl = stripTrailingSlash(document.getElementById('wr-url').value);
+      const lookupUrl = stripTrailingSlash(document.getElementById('lookup-url').value);
+      const pubUrl = stripTrailingSlash(document.getElementById('pub-url').value);
+      localStorage.setItem('cloudConfig', JSON.stringify({ wrUrl, lookupUrl, pubUrl }));
+      loadCloudConfig();
+      showConfigStatus('Saved');
+    }
+
+    function resetCloudConfig() {
+      localStorage.removeItem('cloudConfig');
+      document.getElementById('wr-url').value = DEFAULT_WAITING_URL;
+      document.getElementById('lookup-url').value = DEFAULT_LOOKUP_URL;
+      document.getElementById('pub-url').value = DEFAULT_PUBLISH_URL;
+      showConfigStatus('Reset to localhost');
+    }
+
+    function loadCloudConfig() {
+      const cfg = readCloudConfig();
+      document.getElementById('wr-url').value = stripTrailingSlash(cfg.wrUrl) || DEFAULT_WAITING_URL;
+      document.getElementById('lookup-url').value = stripTrailingSlash(cfg.lookupUrl) || DEFAULT_LOOKUP_URL;
+      document.getElementById('pub-url').value = stripTrailingSlash(cfg.pubUrl) || DEFAULT_PUBLISH_URL;
+    }
+
+    async function lookupResultFlow() {
+      const rollNo = document.getElementById('student-roll').value.trim();
+      const version = document.getElementById('student-version').value.trim();
+      const statusBox = document.getElementById('queue-status-box');
+      const resultBox = document.getElementById('result-box');
+
+      if (!rollNo) {
+        alert('Please enter a Roll Number.');
+        return;
+      }
+
+      statusBox.classList.remove('hidden');
+      resultBox.classList.add('hidden');
+      statusBox.textContent = 'Joining virtual waiting room...';
+
+      try {
+        const joinRes = await fetch(`${getWaitingUrl()}/queue/join`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rollNo })
+        });
+        const joinData = await joinRes.json();
+        if (!joinRes.ok) throw new Error(joinData.error || 'Failed to join queue');
+
+        statusBox.textContent = `Queued (Ticket: ${joinData.ticketId}, Position: ${joinData.position}). Waiting for admission...`;
+
+        let admissionPass = null;
+        for (let attempt = 0; attempt < 30; attempt++) {
+          const pollRes = await fetch(`${getWaitingUrl()}/queue/status/${joinData.ticketId}`);
+          const pollData = await pollRes.json();
+          if (pollRes.ok && pollData.status === 'ADMITTED' && pollData.admissionPass) {
+            admissionPass = pollData.admissionPass;
+            break;
+          }
+          statusBox.textContent = `Waiting in queue (Ahead: ${pollData.ahead ?? '...'}, Est: ${pollData.estimatedWaitSec ?? '...'}s)...`;
+          await new Promise(r => setTimeout(r, 1000));
+        }
+
+        if (!admissionPass) throw new Error('Timed out waiting for admission pass');
+        statusBox.textContent = 'Admitted! Fetching cryptographically verified result...';
+
+        const query = version ? `?version=${encodeURIComponent(version)}` : '';
+        const lookupRes = await fetch(`${getLookupUrl()}/api/results/${encodeURIComponent(rollNo)}${query}`, {
+          headers: { 'Authorization': `Bearer ${admissionPass}` }
+        });
+        const lookupData = await lookupRes.json();
+        if (!lookupRes.ok) throw new Error(lookupData.error || 'Lookup failed');
+
+        const r = lookupData.result || {};
+        const badgeClass =
+          lookupData.verdict === 'VALID' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' :
+          lookupData.verdict === 'SUPERSEDED' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' :
+          'bg-rose-500/20 text-rose-300 border-rose-500/40';
+
+        resultBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-bold text-white text-base">${r.name || rollNo}</div>
+              <div class="text-xs text-slate-400">${r.exam || ''} • Roll: ${r.roll_no || rollNo} • Version: v${r.version ?? '-'}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${badgeClass}">${lookupData.verdict}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center bg-slate-950/60 p-3 rounded-lg">
+            <div><div class="text-xs text-slate-400">Total</div><div class="font-bold text-white">${r.total ?? '-'} / ${r.max_total ?? '-'}</div></div>
+            <div><div class="text-xs text-slate-400">Percentage</div><div class="font-bold text-white">${r.percentage ?? '-'}%</div></div>
+            <div><div class="text-xs text-slate-400">Grade</div><div class="font-bold text-white">${r.grade ?? '-'} (${r.status ?? '-'})</div></div>
+          </div>
+          <div class="text-xs text-slate-400 break-all">
+            <div>Served by: <span class="text-slate-200">${lookupData.servedByInstance || 'unknown'}</span></div>
+            <div>Verify Code: <span class="text-slate-200">${r.verify_code || '-'}</span></div>
+            <div>Hash: <span class="text-slate-200">${r.hash || '-'}</span></div>
+          </div>
+        `;
+        resultBox.classList.remove('hidden');
+      } catch (err) {
+        statusBox.textContent = `Error: ${err.message}`;
+      }
+    }
+
+    function showAdminOutput(data) {
+      const out = document.getElementById('admin-output');
+      out.textContent = JSON.stringify(data, null, 2);
+      out.classList.remove('hidden');
+    }
+
+    async function publishResult() {
+      const rollNo = document.getElementById('admin-roll').value.trim();
+      const name = document.getElementById('admin-name').value.trim() || 'Demo Student';
+      const exam = document.getElementById('admin-exam').value.trim() || 'BISE Annual 2026';
+      const obtained = Number(document.getElementById('admin-marks').value);
+      const adminKey = document.getElementById('admin-key').value.trim();
+
+      if (!rollNo) return alert('Enter Roll Number');
+
+      const res = await fetch(`${getPublishUrl()}/api/publish`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+        body: JSON.stringify({
+          rollNo,
+          name,
+          exam,
+          subjects: [{ subject: 'Cloud Computing', obtained, max: 100 }],
+          dob: '2000-01-01',
+          cnicSuffix: '1234'
+        })
+      });
+      showAdminOutput(await res.json());
+    }
+
+    async function recheckResult() {
+      const rollNo = document.getElementById('admin-roll').value.trim();
+      const obtained = Number(document.getElementById('admin-marks').value);
+      const adminKey = document.getElementById('admin-key').value.trim();
+
+      if (!rollNo) return alert('Enter Roll Number');
+
+      const res = await fetch(`${getPublishUrl()}/api/recheck`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+        body: JSON.stringify({
+          rollNo,
+          subjects: [{ subject: 'Cloud Computing', obtained, max: 100 }]
+        })
+      });
+      showAdminOutput(await res.json());
+    }
+
+    async function checkAuditChain() {
+      const rollNo = document.getElementById('admin-roll').value.trim();
+      if (!rollNo) return alert('Enter Roll Number');
+
+      const res = await fetch(`${getPublishUrl()}/api/audit/${encodeURIComponent(rollNo)}`);
+      showAdminOutput(await res.json());
+    }
+
+    loadCloudConfig();
+  </script>
+</body>
+</html>

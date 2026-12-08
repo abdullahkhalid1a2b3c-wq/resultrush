@@ -1,0 +1,17 @@
+{
+  "name": "waiting-room-service",
+  "version": "1.0.0",
+  "description": "Virtual waiting room with FIFO queue and JWT admission passes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

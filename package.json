@@ -1,0 +1,17 @@
+{
+  "name": "resultrush",
+  "version": "1.0.0",
+  "description": "ResultRush: SE-315 Cloud Computing Project",
+  "main": "dev-all.js",
+  "scripts": {
+    "start:all": "node dev-all.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5",
+    "jsonwebtoken": "^9.0.2",
+    "@azure/cosmos": "^4.10.2",
+    "dotenv": "^16.4.7",
+    "helmet": "^8.0.0"
+  }
+}

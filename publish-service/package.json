@@ -1,0 +1,17 @@
+{
+  "name": "publish-service",
+  "version": "1.0.0",
+  "description": "Board publishing, Ed25519 digital signatures, and audit hash-chain management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@azure/cosmos": "^4.10.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0"
+  }
+}
