@@ -130,7 +130,7 @@ app.get('/api/results/:rollNo', verifyAdmissionPassMiddleware, async (req, res) 
       try {
         // Load public key
         const fs = require('fs');
-        const pubPem = readKeyFile(process.env.PUBLIC_KEY_PATH, 'keys/bise-demo-public.pem', '../keys/bise-demo-public.pem', '/keys/bise-demo-public.pem');
+        const pubPem = process.env.SIGNING_PUBLIC_KEY_PEM ? process.env.SIGNING_PUBLIC_KEY_PEM.replace(/\\n/g, "\n") : readKeyFile(process.env.PUBLIC_KEY_PATH, "keys/bise-demo-public.pem", "../keys/bise-demo-public.pem", "/keys/bise-demo-public.pem");
 
         const hashHex = record.hash.split(':')[1];
         signatureValid = crypto.verify(null, Buffer.from(hashHex), pubPem, Buffer.from(record.signature, 'base64'));
