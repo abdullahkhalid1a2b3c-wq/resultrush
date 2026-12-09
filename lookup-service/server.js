@@ -132,8 +132,19 @@ app.get('/api/results/:rollNo', verifyAdmissionPassMiddleware, async (req, res) 
         const fs = require('fs');
         const pubPem = process.env.SIGNING_PUBLIC_KEY_PEM ? process.env.SIGNING_PUBLIC_KEY_PEM.replace(/\\n/g, "\n") : readKeyFile(process.env.PUBLIC_KEY_PATH, "keys/bise-demo-public.pem", "../keys/bise-demo-public.pem", "/keys/bise-demo-public.pem");
 
+        const expectedContent = JSON.stringify({
+          t: record.tenant_id,
+          roll: record.roll_no,
+          exam: record.exam,
+          status: record.status,
+          total: record.total,
+          ver: record.version
+        });
+        const expectedHashHex = sha256(expectedContent);
         const hashHex = record.hash.split(':')[1];
-        signatureValid = crypto.verify(null, Buffer.from(hashHex), pubPem, Buffer.from(record.signature, 'base64'));
+        if (hashHex && safeHashMatch(expectedHashHex, hashHex)) {
+          signatureValid = crypto.verify(null, Buffer.from(hashHex), pubPem, Buffer.from(record.signature, 'base64'));
+        }
       } catch (err) {
         logEvent({ level: 'error', event: 'signature_verify_error', msg: err.message });
       }
