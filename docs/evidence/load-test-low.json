@@ -1,0 +1,476 @@
+{
+  "scenario": "low",
+  "timestamp": "2026-12-09T04:42:31.414Z",
+  "config": {
+    "concurrentUsers": 10,
+    "totalLookups": 30,
+    "testRoll": "LOADTEST-low-1796791346836",
+    "durationSec": 2.99
+  },
+  "summary": {
+    "successRate": 100,
+    "avgEndToEndLatencyMs": 849.24,
+    "p95EndToEndLatencyMs": 1544.06,
+    "avgLookupLatencyMs": 353.16,
+    "throughput": 10.02,
+    "uniqueServingInstances": [
+      "adc-sandbox"
+    ],
+    "verdictCounts": {
+      "VALID": 30
+    },
+    "auth429Verified": true
+  },
+  "perJourney": [
+    {
+      "userIdx": 0,
+      "lookupIdx": 0,
+      "endToEndLatencyMs": 1479.32,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 639.88,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 0,
+      "lookupIdx": 1,
+      "endToEndLatencyMs": 506.4,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 172.41,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 0,
+      "lookupIdx": 2,
+      "endToEndLatencyMs": 494.21,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 173.7,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 1,
+      "lookupIdx": 0,
+      "endToEndLatencyMs": 1544.06,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 707.66,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 1,
+      "lookupIdx": 1,
+      "endToEndLatencyMs": 482.41,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 165.01,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 1,
+      "lookupIdx": 2,
+      "endToEndLatencyMs": 502.22,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 171.44,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 2,
+      "lookupIdx": 0,
+      "endToEndLatencyMs": 1486.8,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 640.93,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 2,
+      "lookupIdx": 1,
+      "endToEndLatencyMs": 495.75,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 168.11,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 2,
+      "lookupIdx": 2,
+      "endToEndLatencyMs": 495.06,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 170.45,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 3,
+      "lookupIdx": 0,
+      "endToEndLatencyMs": 1525.2,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 684.04,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 3,
+      "lookupIdx": 1,
+      "endToEndLatencyMs": 489.74,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 164.94,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 3,
+      "lookupIdx": 2,
+      "endToEndLatencyMs": 488.38,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 161.17,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 4,
+      "lookupIdx": 0,
+      "endToEndLatencyMs": 1525.35,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 682.61,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 4,
+      "lookupIdx": 1,
+      "endToEndLatencyMs": 495.93,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 163.36,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 4,
+      "lookupIdx": 2,
+      "endToEndLatencyMs": 496.62,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 169.85,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 5,
+      "lookupIdx": 0,
+      "endToEndLatencyMs": 1550.97,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 722.63,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 5,
+      "lookupIdx": 1,
+      "endToEndLatencyMs": 495.07,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 173.31,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 5,
+      "lookupIdx": 2,
+      "endToEndLatencyMs": 489.79,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 163.05,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 6,
+      "lookupIdx": 0,
+      "endToEndLatencyMs": 1497.1,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 652.2,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 6,
+      "lookupIdx": 1,
+      "endToEndLatencyMs": 492.88,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 164.39,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 6,
+      "lookupIdx": 2,
+      "endToEndLatencyMs": 480.38,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 165.47,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 7,
+      "lookupIdx": 0,
+      "endToEndLatencyMs": 1513.65,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 668.47,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 7,
+      "lookupIdx": 1,
+      "endToEndLatencyMs": 501.61,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 166.77,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 7,
+      "lookupIdx": 2,
+      "endToEndLatencyMs": 479.26,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 160.76,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 8,
+      "lookupIdx": 0,
+      "endToEndLatencyMs": 1513.66,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 685.08,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 8,
+      "lookupIdx": 1,
+      "endToEndLatencyMs": 486.72,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 168.91,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 8,
+      "lookupIdx": 2,
+      "endToEndLatencyMs": 482.22,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 159.38,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 9,
+      "lookupIdx": 0,
+      "endToEndLatencyMs": 1538.2,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 705,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 9,
+      "lookupIdx": 1,
+      "endToEndLatencyMs": 488.99,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 165.58,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    },
+    {
+      "userIdx": 9,
+      "lookupIdx": 2,
+      "endToEndLatencyMs": 959.27,
+      "queueJoinStatus": 202,
+      "queuePollStatus": "ADMITTED",
+      "lookupResult": {
+        "status": 200,
+        "verdict": "VALID",
+        "resultVersion": 1,
+        "latencyMs": 638.34,
+        "servedByInstance": "adc-sandbox"
+      },
+      "errors": []
+    }
+  ]
+}
